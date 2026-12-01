@@ -1,0 +1,49 @@
+[
+  {
+    "label": "Indonesia",
+    "options": [
+      { "label": "Indonesia", "value": "Indonesia" },
+      { "label": "Jakarta", "value": "Jakarta, Indonesia" },
+      { "label": "Bandung", "value": "Bandung, Indonesia" },
+      { "label": "Surabaya", "value": "Surabaya, Indonesia" },
+      { "label": "Yogyakarta", "value": "Yogyakarta, Indonesia" },
+      { "label": "Semarang", "value": "Semarang, Indonesia" },
+      { "label": "Medan", "value": "Medan, Indonesia" },
+      { "label": "Makassar", "value": "Makassar, Indonesia" },
+      { "label": "Denpasar", "value": "Denpasar, Indonesia" },
+      { "label": "Malang", "value": "Malang, Indonesia" },
+      { "label": "Bogor", "value": "Bogor, Indonesia" },
+      { "label": "Depok", "value": "Depok, Indonesia" },
+      { "label": "Tangerang", "value": "Tangerang, Indonesia" },
+      { "label": "Bekasi", "value": "Bekasi, Indonesia" },
+      { "label": "Batam", "value": "Batam, Indonesia" },
+      { "label": "Balikpapan", "value": "Balikpapan, Indonesia" },
+      { "label": "Samarinda", "value": "Samarinda, Indonesia" },
+      { "label": "Palembang", "value": "Palembang, Indonesia" },
+      { "label": "Pekanbaru", "value": "Pekanbaru, Indonesia" },
+      { "label": "Padang", "value": "Padang, Indonesia" },
+      { "label": "Pontianak", "value": "Pontianak, Indonesia" },
+      { "label": "Banjarmasin", "value": "Banjarmasin, Indonesia" },
+      { "label": "Manado", "value": "Manado, Indonesia" },
+      { "label": "Mataram", "value": "Mataram, Indonesia" },
+      { "label": "Kupang", "value": "Kupang, Indonesia" },
+      { "label": "Jayapura", "value": "Jayapura, Indonesia" },
+      { "label": "Remote, Indonesia", "value": "Remote, Indonesia" }
+    ]
+  },
+  {
+    "label": "Internasional",
+    "options": [
+      { "label": "Singapore", "value": "Singapore" },
+      { "label": "Kuala Lumpur, Malaysia", "value": "Kuala Lumpur, Malaysia" },
+      { "label": "Bangkok, Thailand", "value": "Bangkok, Thailand" },
+      { "label": "Tokyo, Japan", "value": "Tokyo, Japan" },
+      { "label": "Seoul, South Korea", "value": "Seoul, South Korea" },
+      { "label": "Sydney, Australia", "value": "Sydney, Australia" },
+      { "label": "Melbourne, Australia", "value": "Melbourne, Australia" },
+      { "label": "London, United Kingdom", "value": "London, United Kingdom" },
+      { "label": "New York, United States", "value": "New York, United States" },
+      { "label": "Remote, Worldwide", "value": "Remote, Worldwide" }
+    ]
+  }
+]

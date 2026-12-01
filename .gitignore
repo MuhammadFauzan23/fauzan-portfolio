@@ -1,0 +1,11 @@
+node_modules/
+.next/
+public/uploads/
+backups/
+.env
+.env.*
+!.env.example
+.DS_Store
+npm-debug.log*
+.env.local
+.env.production

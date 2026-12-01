@@ -1,0 +1,101 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model Admin {
+  id           String   @id @default(cuid())
+  username     String?  @unique
+  email        String?  @unique
+  passwordHash String
+  createdAt    DateTime @default(now())
+}
+
+model Profile {
+  id         String   @id @default("main")
+  name       String   @default("Muhammad Fauzan")
+  headline   String   @default("Full Stack Developer / Software Engineer")
+  location   String   @default("Indonesia")
+  email      String   @default("")
+  phone      String   @default("")
+  summary    String   @default("Saya merancang dan membangun aplikasi web dengan perhatian pada pengalaman pengguna dan kualitas teknis.")
+  summaryEn  String   @default("") @db.Text
+  about      String   @default("") @db.Text
+  aboutEn    String   @default("") @db.Text
+  aboutTitle String   @default("Teknologi yang baik")
+  aboutTitleEn String @default("")
+  aboutHighlight String @default("memudahkan hal rumit.")
+  aboutHighlightEn String @default("")
+  avatarUrl  String?
+  avatarShape String  @default("arch")
+  avatarSize  Int     @default(78)
+  avatarPositionX Int @default(50)
+  avatarPositionY Int @default(36)
+  avatarZoom  Int     @default(100)
+  resumeUrl  String?
+  coverLetterUrl String?
+  githubUrl  String?
+  linkedinUrl String?
+  updatedAt  DateTime @updatedAt
+}
+
+model Skill {
+  id          String   @id @default(cuid())
+  name        String   @unique
+  category    String
+  iconSlug    String
+  proficiency Int      @default(80)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+}
+
+model Project {
+  id           String         @id @default(cuid())
+  title        String
+  slug         String         @unique
+  summary      String
+  description  String         @db.Text
+  role         String?
+  technologies String[]
+  coverUrl     String?
+  liveUrl      String?
+  repoUrl      String?
+  featured     Boolean        @default(false)
+  sortOrder    Int            @default(0)
+  createdAt    DateTime       @default(now())
+  updatedAt    DateTime       @updatedAt
+  images       ProjectImage[]
+}
+
+model ProjectImage {
+  id        String  @id @default(cuid())
+  projectId String
+  url       String
+  publicId  String?
+  caption   String?
+  sortOrder Int     @default(0)
+  project   Project @relation(fields: [projectId], references: [id], onDelete: Cascade)
+}
+
+model Experience {
+  id             String   @id @default(cuid())
+  title          String
+  company        String
+  employmentType String?
+  location       String?
+  locationType   String?
+  startDate      DateTime @db.Date
+  endDate        DateTime? @db.Date
+  current        Boolean  @default(false)
+  description    String   @default("") @db.Text
+  skills         String[] @default([])
+  companyUrl     String?
+  companyLogoUrl String?
+  sortOrder      Int      @default(0)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+}
