@@ -9,6 +9,7 @@
     "lint": "next lint",
     "db:push": "prisma db push",
     "db:seed": "tsx prisma/seed.ts",
+    "migrate:uploads": "node --env-file=.env --import tsx scripts/migrate-local-uploads-to-cloudinary.ts",
     "preinstall": "node scripts/check-node-version.cjs",
     "check:node": "node scripts/check-node-version.cjs"
   },

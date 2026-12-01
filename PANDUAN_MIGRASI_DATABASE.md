@@ -65,3 +65,32 @@ Hash password admin ikut tersimpan dalam backup, tetapi password aslinya tidak d
 - Export database: `scripts/export-database.ps1`
 - Import database: `scripts/import-database.ps1`
 - Konfigurasi lokal: `.env` (jangan dipindahkan atau di-commit)
+
+## Migrasi file lokal ke Cloudinary
+
+Migrasi ini mempertahankan file di `public/uploads` dan hanya memproses file lokal yang masih dirujuk oleh kolom URL pada tabel profil, proyek, gambar proyek, dan pengalaman. File lokal yang tidak lagi dirujuk dilaporkan, tetapi tidak diunggah atau dihapus.
+
+1. Pastikan `.env` menunjuk ke database PostgreSQL **sumber yang berisi data portfolio** dan berisi ketiga credential Cloudinary: `CLOUDINARY_CLOUD_NAME`, `CLOUDINARY_API_KEY`, dan `CLOUDINARY_API_SECRET`. Jangan jalankan migrasi terhadap database tujuan yang masih kosong; pastikan data sudah berada di database yang dipilih terlebih dahulu.
+2. Buat **backup PostgreSQL penuh** terlebih dahulu:
+
+   ```powershell
+   .\scripts\export-database.ps1
+   ```
+
+3. Lihat rencana migrasi tanpa mengubah apa pun:
+
+   ```powershell
+   npm.cmd run migrate:uploads -- --dry-run
+   ```
+
+   Dry-run adalah mode default. Periksa jumlah baris database, jumlah file dan daftar file yang tidak direferensikan sebelum melanjutkan. Jika jumlah baris portfolio nol atau tidak ada URL `/uploads/...` yang ditemukan, pastikan `DATABASE_URL` mengarah ke database yang berisi data sumber; jangan lanjutkan dengan `--apply`.
+4. Jalankan migrasi setelah backup dan konfigurasi dipastikan benar:
+
+   ```powershell
+   npm.cmd run migrate:uploads -- --apply
+   ```
+
+   Sebelum upload pertama, skrip membuat snapshot JSON tabel yang disentuh di `backups/`. Skrip mengunggah gambar sebagai resource gambar dan dokumen sebagai resource raw, kemudian memperbarui URL yang cocok di PostgreSQL. Jika terjadi kegagalan, jalankan kembali setelah memperbaiki penyebabnya; file Cloudinary yang sama memakai ID stabil agar tidak membuat salinan baru.
+5. Periksa hasil pada website dan Cloudinary. **Jangan hapus `public/uploads`** sampai semua URL terverifikasi dan backup tersimpan dengan aman.
+
+Skrip migrasi: `scripts/migrate-local-uploads-to-cloudinary.ts`. Backup snapshot JSON hanya tambahan dan bukan pengganti dump PostgreSQL penuh.
